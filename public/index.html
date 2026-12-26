@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusSpace — Study Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="brand"><span class="brand-icon">◈</span> FocusSpace</div>
+<div class="side-label">WORKSPACE</div>
+<nav id="nav" aria-label="Main navigation">
+<button class="nav active" data-page="dashboard"><span>▦</span> Dashboard</button>
+<button class="nav" data-page="tasks"><span>☑</span> Tasks</button>
+<button class="nav" data-page="analytics"><span>▥</span> Analytics</button>
+<button class="nav" data-page="settings"><span>⚙</span> Settings</button>
+</nav>
+<div class="side-bottom"><div class="side-note"><span class="spark">✦</span><strong>Stay in the flow</strong><p>Small sessions build big progress.</p></div><div class="profile"><span class="avatar">FS</span><div><b>Study workspace</b><small>Personal space</small></div></div></div>
+</aside>
+<main>
+<header class="top"><div><div class="eyebrow">YOUR STUDY WORKSPACE</div><h1 id="title">Dashboard</h1><p id="subtitle">Your focus space, all in one place.</p></div><button id="theme" class="icon-btn" aria-label="Toggle dark theme">◐</button></header>
+<div id="task-status" class="task-status hidden" role="status"><span id="task-message"></span> <button id="retry-tasks" class="mini">Retry</button></div>
+<section id="dashboard" class="page">
+<div class="dashboard-grid">
+<article class="timer-card">
+<div class="timer-head"><div><div class="eyebrow">FOCUS TIMER</div><h2>Pomodoro timer</h2></div><span class="live"><i></i> FOCUS SPACE</span></div>
+<div class="modes" id="modes"><button class="selected" data-mode="focus">Focus</button><button data-mode="short">Short break</button><button data-mode="long">Long break</button></div>
+<div class="clock-area"><div class="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="track" cx="110" cy="110" r="98"/><circle id="progress" cx="110" cy="110" r="98"/></svg><div class="clock-text"><strong id="time">25:00</strong><small id="timer-label">Ready to focus</small></div></div></div>
+<div class="timer-actions"><button id="start" class="primary">▶ &nbsp; Start focus</button><button id="reset" class="reset" aria-label="Reset timer">↻</button></div>
+<div class="timer-footer"><span>✦</span> One session at a time.</div><div class="focus-tools"><button id="focus-view">⛶ Focus view</button><button id="sound">♧ Rain off</button></div>
+</article>
+<article class="card goals-card"><div class="card-head"><div><div class="eyebrow">DAILY TARGET</div><h2>Study goal</h2></div><button class="mini" id="edit-goal" aria-label="Edit daily goal">✎</button></div>
+<div class="goal-visual"><div class="goal-ring" id="goal-ring"><div><strong id="percent">0%</strong><small>complete</small></div></div></div>
+<div class="goal-caption"><b id="goal-count">0 / 4 sessions</b><span>Daily focus sessions</span></div>
+<div class="divider"></div><div class="stat-row"><span class="stat-icon">♨</span><div><b id="streak">0 days</b><small>Current streak</small></div></div>
+</article>
+</div>
+<article class="card task-summary" aria-label="Task statistics">
+<div><div class="eyebrow">STUDY PLAN</div><h2>Task overview</h2></div>
+<div class="task-counts">
+<div><strong id="total-tasks">0</strong><small>Total</small></div>
+<div><strong id="completed-tasks">0</strong><small>Completed</small></div>
+<div><strong id="pending-tasks">0</strong><small>Pending</small></div>
+</div>
+</article>
+<div class="lower-grid">
+<article class="card"><div class="card-head"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Productivity</h2></div><span class="pill">Last 7 days</span></div><div id="chart" class="chart"></div></article>
+<article class="card"><div class="card-head"><div><div class="eyebrow">STUDY PLAN</div><h2>Today's tasks</h2></div><button class="mini" id="add-task" aria-label="Add task">＋</button></div><form id="task-form" class="task-form hidden"><input id="task-input" maxlength="100" placeholder="What will you study?" required><button class="primary">Add</button></form><div id="task-list"></div></article>
+</div>
+<article class="card history"><div class="card-head"><div><div class="eyebrow">SESSION LOG</div><h2>Recent sessions</h2></div><button class="mini" id="export">Export CSV</button></div><div id="history-list"></div></article>
+</section>
+<section id="tasks" class="page hidden"><article class="card"><div class="eyebrow">STUDY PLAN</div><h2>Task manager</h2><form id="full-task-form" class="task-form"><input id="full-task-input" maxlength="100" placeholder="Add a study task" required><button class="primary">Add task</button></form><div id="full-task-list"></div></article></section>
+<section id="analytics" class="page hidden"><article class="card"><div class="eyebrow">YOUR ACTIVITY</div><h2>Weekly analytics</h2><div id="weekly-stats" class="weekly-stats"></div><div id="weekly-chart" class="chart"></div><div class="divider"></div><h2>Achievements</h2><div id="badges" class="badges"></div></article><article class="card history"><h2>Session history</h2><div id="all-history"></div><button class="mini" id="export-all">Export CSV</button></article></section>
+<section id="settings" class="page hidden"><article class="card"><div class="eyebrow">PREFERENCES</div><h2>Timer settings</h2><form id="settings-form" class="settings-form"><label>Focus minutes<input type="number" id="focus-min" min="1" max="180" required></label><label>Short break minutes<input type="number" id="short-min" min="1" max="60" required></label><label>Long break minutes<input type="number" id="long-min" min="1" max="90" required></label><label>Daily session goal<input type="number" id="goal-min" min="1" max="50" required></label><button class="primary">Save settings</button></form></article></section>
+<footer>FocusSpace · Made for intentional study</footer>
+</main>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="goal-dialog"><form id="goal-form"><h2>Daily study goal</h2><label>Sessions per day<input id="goal-input" type="number" min="1" max="50" required></label><div class="dialog-actions"><button type="button" class="mini" id="cancel-goal">Cancel</button><button class="primary">Save goal</button></div></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,16 @@
+{
+  "name": "focusspace-fullstack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FocusSpace study dashboard served by Express",
+  "scripts": {
+    "start": "node server.js",
+    "db:init": "node init-db.js",
+    "test:db": "node --test tests/mysql.integration.cjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.27.0"
+  }
+}
